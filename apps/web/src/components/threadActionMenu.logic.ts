@@ -13,6 +13,8 @@ export type ThreadActionMenuId =
   | "turn-into-project"
   | "project-settings"
   | "pin"
+  | "pin-top"
+  | "pin-project"
   | "unpin"
   | "settle"
   | "unsettle"
