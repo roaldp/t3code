@@ -96,7 +96,7 @@ function Segment<T extends string>(props: {
           type="button"
           onClick={() => props.onChange(option.value)}
           className={cn(
-            "cursor-pointer rounded-sm px-2 py-px text-2xs text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+            "cursor-pointer rounded-sm px-1.5 py-px text-2xs text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
             props.value === option.value && "bg-background text-foreground shadow-xs",
           )}
         >
@@ -206,7 +206,7 @@ export function SidebarUsageLimits() {
       data-sidebar-usage-limits
       className="mx-2 mb-1 rounded-lg border border-border/70 px-2 py-1.5 text-xs"
     >
-      <div className="mb-1 flex items-center gap-1.5">
+      <div className="mb-1 flex items-center gap-1">
         <Segment
           value={provider}
           options={[
