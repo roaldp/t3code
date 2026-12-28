@@ -2,7 +2,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentPresentationWithProviders as EnvironmentPresentation } from "@t3tools/client-runtime/state/presentation";
 import { refreshUsageLimits } from "@t3tools/client-runtime/state/usage";
-import type { EnvironmentId, ServerProviderUsageWindow } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
 import { resetCountdown } from "@t3tools/shared/usageLimits";
 import { formatResetsIn } from "@t3tools/shared/usageLimitsCopy";
 import { useGT, useMessages } from "gt-react";
