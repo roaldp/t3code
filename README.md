@@ -2,7 +2,7 @@
 
 This is my personal fork of T3 Code. It isn't the official app. For the full README, docs and downloads, see the original repo: [pingdotgg/t3code](https://github.com/pingdotgg/t3code).
 
-This branch is the official v0.1.17 release plus a few sidebar changes.
+This branch is the official v0.1.18 release plus a few sidebar changes.
 
 <img src="./.github/readme/fork-overview.png" width="100%" alt="The fork's sidebar with callouts for usage limits, Pin to top, project folders and Pin to project" />
 
@@ -20,14 +20,38 @@ This branch is the official v0.1.17 release plus a few sidebar changes.
 2. Set Settings → **Project order** to **Manual**.
 3. Open a thread's menu and choose **Pin to top** or **Pin to project**.
 
-## Build the desktop app (macOS)
+## Install in the official app
 
-You need Node 26.14.0 and pnpm 12.26.0, the versions pinned in `package.json`, plus Rust. [Vite+](https://viteplus.dev/guide/) installs the pinned Node and pnpm for you.
+All changes are in the web app, so the official desktop app can run them through [custom frontends](docs/user/custom-frontends.md). You keep the signed app and its updates, and you don't need Rust. Your app must be on v0.1.18, the release this branch starts from.
+
+[Vite+](https://viteplus.dev/guide/) installs the pinned Node and pnpm for you.
+
+```sh
+vp i
+cd apps/web
+vp build
+```
+
+Then choose **View → Use Custom Frontend…** in the app, paste the full path to `apps/web/dist` and choose **Trust and Use**. **View → Restore Bundled Frontend** goes back to the official sidebar.
+
+When the app updates, move the fork's commits to the new release and build again:
+
+```sh
+git fetch https://github.com/pingdotgg/t3code.git --tags
+git switch -c fork/v0.1.19 fork/v0.1.18
+git rebase --onto v0.1.19 v0.1.18
+```
+
+## Or build the whole desktop app (macOS)
+
+This app is unsigned and doesn't update itself.
+
+You need Node 26.15.1 and pnpm 12.26.0, the versions pinned in `package.json`, plus Rust. [Vite+](https://viteplus.dev/guide/) installs the pinned Node and pnpm for you.
 
 If `node --version` or `pnpm --version` print something else, put Vite+'s versions first in your PATH:
 
 ```sh
-export PATH="$HOME/.local/share/vite-plus/js_runtime/node/26.14.0/bin:$HOME/.local/share/vite-plus/fallback-bin:$HOME/.local/share/vite-plus/bin:$PATH"
+export PATH="$HOME/.local/share/vite-plus/js_runtime/node/26.15.1/bin:$HOME/.local/share/vite-plus/fallback-bin:$HOME/.local/share/vite-plus/bin:$PATH"
 ```
 
 Then build:
@@ -35,11 +59,11 @@ Then build:
 ```sh
 vp i
 rm -rf release
-node scripts/build-desktop-artifact.ts --platform mac --target dmg --build-version 0.1.17
+node scripts/build-desktop-artifact.ts --platform mac --target dmg --build-version 0.1.18
 open release
 ```
 
-Keep `--build-version 0.1.17`. Without it the app reports 0.1.16.
+Keep `--build-version 0.1.18`. Without it the app reports 0.1.17.
 
 Before you open it:
 
